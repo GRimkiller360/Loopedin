@@ -191,11 +191,11 @@
       "duration_seconds": 38.1,
       "seed_view_count": 1160351,
       "ruleset_version": "2026-08-20-share-trigger-v5",
-      "views": 6,
+      "views": 4,
       "likes": 0,
       "comments": 0,
       "shares": 0,
-      "avg_view_pct": 29.580000000000002,
+      "avg_view_pct": 35.75,
       "subscribers_gained": 0
     },
     {
@@ -587,7 +587,7 @@
       "duration_seconds": 47.0,
       "seed_view_count": 710454,
       "ruleset_version": "2026-08-21-no-dash-connector-v9",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -641,7 +641,7 @@
       "duration_seconds": 51.3,
       "seed_view_count": 633435,
       "ruleset_version": "2026-08-21-no-dash-connector-v9",
-      "views": 5,
+      "views": 4,
       "likes": 0,
       "comments": 0,
       "shares": 0,
@@ -786,7 +786,7 @@
       "seed_view_count": 1010561,
       "ruleset_version": "2026-08-21-no-dash-connector-v9",
       "views": 16,
-      "likes": 0,
+      "likes": -1,
       "comments": 0,
       "shares": 0,
       "avg_view_pct": 71.39,
@@ -947,11 +947,11 @@
       "duration_seconds": 50.2,
       "seed_view_count": 751145,
       "ruleset_version": "2026-08-21-no-dash-connector-v9",
-      "views": 4,
+      "views": 9,
       "likes": 0,
       "comments": 0,
       "shares": 0,
-      "avg_view_pct": 12.94,
+      "avg_view_pct": 61.57,
       "subscribers_gained": 0
     },
     {
@@ -1145,11 +1145,11 @@
       "duration_seconds": 46.4,
       "seed_view_count": 994760,
       "ruleset_version": "2026-09-11-contrast-hook-v10",
-      "views": 3,
+      "views": 2,
       "likes": 0,
       "comments": 0,
       "shares": 0,
-      "avg_view_pct": 6.550000000000001,
+      "avg_view_pct": 0,
       "subscribers_gained": 0
     }
   ]
