@@ -4,7 +4,7 @@
 
 A newer version means a real pipeline/guidance change (captions, b-roll provider, hook/payoff rules, voice, motion, etc.), not just more time passing. Older versions can look artificially weak for reasons that have nothing to do with topic/category choice -- e.g. every video before 2026-08-18-retention-overhaul-v3 had a caption-visibility bug that made captions unreadable regardless of topic. Weight the *current* version's own numbers most heavily once it has a real sample size (n>=5 or so); until then, older-version data still carries topic/category signal, but read its absolute retention numbers as a floor the current pipeline should beat, not a ceiling to match.
 
-- 2026-08-21-no-dash-connector-v9: 0.000 shares/1k views, 20.2% avg view, 0.00 subs/1k views, -1.57 likes+comments/1k views (n=49)
+- 2026-08-21-no-dash-connector-v9: 0.000 shares/1k views, 20.2% avg view, 0.00 subs/1k views, -1.70 likes+comments/1k views (n=49)
 - 2026-09-11-contrast-hook-v10: 0.000 shares/1k views, 13.0% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=1)
 - 2026-08-20-share-trigger-v5: 0.000 shares/1k views, 8.6% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=7)
 - 2026-08-18-retention-overhaul-v3: 0.000 shares/1k views, 0.0% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=1)
@@ -13,11 +13,11 @@ A newer version means a real pipeline/guidance change (captions, b-roll provider
 
 ## Top categories (steer topic choice by this)
 
-- history: 0.000 shares/1k views, 17.2% avg view, 0.00 subs/1k views, -1.24 likes+comments/1k views (n=62)
+- history: 0.000 shares/1k views, 17.2% avg view, 0.00 subs/1k views, -1.34 likes+comments/1k views (n=62)
 
 ## Top hook styles (steer how you open/close by this)
 
-- list: 0.000 shares/1k views, 80.5% avg view, 0.00 subs/1k views, -76.92 likes+comments/1k views (n=1)
+- list: 0.000 shares/1k views, 80.5% avg view, 0.00 subs/1k views, -83.33 likes+comments/1k views (n=1)
 - story: 0.000 shares/1k views, 19.4% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=4)
 - shocking_fact: 0.000 shares/1k views, 15.7% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=42)
 - question: 0.000 shares/1k views, 14.7% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=1)
@@ -25,14 +25,14 @@ A newer version means a real pipeline/guidance change (captions, b-roll provider
 
 ## Top video lengths (steer target narration length by this)
 
-- long (40-58s): 0.000 shares/1k views, 21.0% avg view, 0.00 subs/1k views, -1.60 likes+comments/1k views (n=48)
+- long (40-58s): 0.000 shares/1k views, 21.0% avg view, 0.00 subs/1k views, -1.74 likes+comments/1k views (n=48)
 - short (<=20s): 0.000 shares/1k views, 5.3% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=5)
 - medium (20-40s): 0.000 shares/1k views, 2.9% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=11)
 
 ## Top publish hours (UTC) -- reference only, needs more spread of upload times before it means anything
 
 - 16:00 UTC: 0.000 shares/1k views, 38.9% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=2)
-- 09:00 UTC: 0.000 shares/1k views, 28.5% avg view, 0.00 subs/1k views, -6.99 likes+comments/1k views (n=11)
+- 09:00 UTC: 0.000 shares/1k views, 28.5% avg view, 0.00 subs/1k views, -7.58 likes+comments/1k views (n=11)
 - 13:00 UTC: 0.000 shares/1k views, 22.2% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=11)
 - 17:00 UTC: 0.000 shares/1k views, 19.4% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=12)
 - 11:00 UTC: 0.000 shares/1k views, 13.9% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=2)
@@ -45,7 +45,7 @@ A newer version means a real pipeline/guidance change (captions, b-roll provider
 ## Top seed momentum tiers -- does a higher-view-count trend seed actually predict this channel's own performance?
 
 - medium (100k-1M): 0.000 shares/1k views, 21.9% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=35)
-- high (>=1M): 0.000 shares/1k views, 12.5% avg view, 0.00 subs/1k views, -3.34 likes+comments/1k views (n=23)
+- high (>=1M): 0.000 shares/1k views, 12.5% avg view, 0.00 subs/1k views, -3.62 likes+comments/1k views (n=23)
 - no source video: 0.000 shares/1k views, 3.2% avg view, 0.00 subs/1k views, 0.00 likes+comments/1k views (n=3)
 
 ## Topic-title patterns (auto-detected, steer topic choice by this)
@@ -69,7 +69,7 @@ No signal has cleared both the sample-size and gap thresholds yet -- expected wh
 
 ## Where views are coming from (last 28 days, channel-wide, reference only -- not a per-video lever)
 
-- YT_SEARCH: 96.7% of views (58)
+- YT_SEARCH: 96.6% of views (56)
 - NO_LINK_OTHER: 1.7% of views (1)
 - HASHTAGS: 1.7% of views (1)
 
