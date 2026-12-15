@@ -1,0 +1,52 @@
+name: Prototype - generate AI images for 3D renderer
+
+# Manual-only. Generates the Cloudflare AI images for one already-published script
+# and uploads them as a downloadable artifact for the 3D scene renderer prototype
+# (prototype/scene3d). Never uploads to YouTube and never commits state.
+on:
+  workflow_dispatch:
+    inputs:
+      script_ref:
+        description: "Commit whose state/pending_script.json to use"
+        default: "94389d7"
+      shots:
+        description: "Images per beat"
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - name: Generate images
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID_FALLBACK: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_FALLBACK }}
+          CLOUDFLARE_API_TOKEN_FALLBACK: ${{ secrets.CLOUDFLARE_API_TOKEN_FALLBACK }}
+          CLOUDFLARE_ACCOUNT_ID_FALLBACK2: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_FALLBACK2 }}
+          CLOUDFLARE_API_TOKEN_FALLBACK2: ${{ secrets.CLOUDFLARE_API_TOKEN_FALLBACK2 }}
+        run: |
+          git show "${{ inputs.script_ref }}:state/pending_script.json" > /tmp/script.json
+          python prototype/scene3d/gen_images.py --script /tmp/script.json --out out/images --shots "${{ inputs.shots }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scene3d-images
+          path: out/images
+          retention-days: 7

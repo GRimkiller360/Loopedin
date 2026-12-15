@@ -4,3 +4,5 @@ __pycache__/
 .env
 secrets.env
 .claude/
+prototype/scene3d/node_modules/
+prototype/scene3d/work/
