@@ -102,7 +102,17 @@ jobs:
 
       - name: Narration
         if: steps.health.outputs.paused != 'true' && steps.script_check.outputs.exists == 'true' && steps.quota.outputs.result != 'capped'
+        # Switched from Google Cloud TTS to Cloudflare Workers AI (Deepgram Aura-2,
+        # "draco" -- British male, closest to the old en-GB Chirp3 Charon) on
+        # 2026-12-15: Google started returning 403 "billing must be enabled" (billing
+        # account closed / not in good standing). Uses its own dedicated Cloudflare
+        # account so narration never shares the image accounts' free Neuron allowance.
+        # To go back to Google once billing is fixed: set TTS_PROVIDER to google.
         env:
+          TTS_PROVIDER: cloudflare
+          TTS_VOICE: aura:draco
+          CLOUDFLARE_TTS_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_TTS_ACCOUNT_ID }}
+          CLOUDFLARE_TTS_API_TOKEN: ${{ secrets.CLOUDFLARE_TTS_API_TOKEN }}
           GOOGLE_TTS_CREDENTIALS_JSON: ${{ secrets.GOOGLE_TTS_CREDENTIALS_JSON }}
         run: python pipeline/tts.py --script state/pending_script.json --out work/narration.mp3
 
