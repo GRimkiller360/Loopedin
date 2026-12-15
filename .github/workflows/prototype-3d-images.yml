@@ -17,6 +17,9 @@ on:
         default: "images"
         type: choice
         options: [images, narration, both]
+      voices:
+        description: "Cloudflare TTS voices to compare (comma-separated <model>:<voice>)"
+        default: "aura:draco,aura:arcas,aura:orion,aura:zeus,inworld:Dennis,inworld:Edward"
 
 permissions:
   contents: read
@@ -44,8 +47,9 @@ jobs:
       - name: Generate narration
         if: inputs.what != 'images'
         env:
-          GOOGLE_TTS_CREDENTIALS_JSON: ${{ secrets.GOOGLE_TTS_CREDENTIALS_JSON }}
-        run: python prototype/scene3d/gen_narration.py --script /tmp/script.json --out out/narration
+          CLOUDFLARE_TTS_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_TTS_ACCOUNT_ID }}
+          CLOUDFLARE_TTS_API_TOKEN: ${{ secrets.CLOUDFLARE_TTS_API_TOKEN }}
+        run: python prototype/scene3d/gen_narration.py --script /tmp/script.json --out out/narration --voices "${{ inputs.voices }}"
 
       - uses: actions/upload-artifact@v4
         if: inputs.what != 'images'

@@ -81,7 +81,68 @@ def synthesize_google(text, voice_name="en-GB-Chirp3-HD-Charon"):
     return base64.b64decode(result["audioContent"])
 
 
-PROVIDERS = {"google": synthesize_google}
+# Cloudflare Workers AI TTS -- added 2026-12-15 after Google Cloud TTS started returning
+# 403 "billing must be enabled" (the project's billing account is closed/not in good
+# standing). Uses its OWN Cloudflare account (CLOUDFLARE_TTS_ACCOUNT_ID /
+# CLOUDFLARE_TTS_API_TOKEN), deliberately separate from ai_broll.py's image accounts so
+# narration never competes with b-roll for the same 10k-Neurons/day free allowance.
+# TTS_VOICE picks model + voice as "<model>:<voice>":
+#   aura:<speaker>    -> @cf/deepgram/aura-2-en, returns raw MP3 bytes
+#                        (draco = British male, closest to the old en-GB Charon)
+#   inworld:<voice>   -> inworld/tts-2 partner model, returns JSON with a URL to the MP3
+DEFAULT_CLOUDFLARE_VOICE = "aura:draco"
+CLOUDFLARE_TIMEOUT_SECONDS = 60
+
+
+def synthesize_cloudflare(text, voice=None):
+    import urllib.request
+
+    voice = voice or os.environ.get("TTS_VOICE") or DEFAULT_CLOUDFLARE_VOICE
+    model, _, name = voice.partition(":")
+    account = config.require("CLOUDFLARE_TTS_ACCOUNT_ID")
+    token = config.require("CLOUDFLARE_TTS_API_TOKEN")
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
+    base = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run"
+
+    if model == "aura":
+        url = f"{base}/@cf/deepgram/aura-2-en"
+        body = {"text": text, "speaker": name, "encoding": "mp3"}
+    elif model == "inworld":
+        url = base
+        body = {"model": "inworld/tts-2", "input": {
+            "text": text, "voice_id": name, "output_format": "mp3",
+            "temperature": 1, "timestamp_type": "none",
+        }}
+    else:
+        raise ValueError(f"unknown TTS_VOICE model {model!r} (expected aura:<speaker> or inworld:<voice>)")
+
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
+
+    def _do_request():
+        with urllib.request.urlopen(req, timeout=CLOUDFLARE_TIMEOUT_SECONDS) as resp:
+            return resp.headers.get("Content-Type", ""), resp.read()
+
+    try:
+        ctype, data = config.retry_transient(_do_request, is_retryable=config.is_retryable_urllib_error)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"Cloudflare TTS request failed ({e.code}): {e.read().decode(errors='replace')}") from e
+
+    if "json" not in ctype:
+        return data                                   # aura: raw MP3 bytes
+    payload = json.loads(data)
+    if not payload.get("success", True) or payload.get("errors"):
+        raise RuntimeError(f"Cloudflare TTS returned an error: {payload.get('errors') or payload}")
+    result = payload.get("result") or {}
+    audio = result.get("audio")
+    if isinstance(audio, str) and audio.startswith("http"):  # inworld: URL to the MP3
+        with urllib.request.urlopen(audio, timeout=CLOUDFLARE_TIMEOUT_SECONDS) as resp:
+            return resp.read()
+    if isinstance(audio, str):
+        return base64.b64decode(audio)
+    raise RuntimeError(f"Cloudflare TTS: unrecognized response shape: {list(result.keys()) or payload}")
+
+
+PROVIDERS = {"google": synthesize_google, "cloudflare": synthesize_cloudflare}
 
 
 def synthesize(text, out_path, provider=None):
