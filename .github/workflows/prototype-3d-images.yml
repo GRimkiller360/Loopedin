@@ -12,6 +12,11 @@ on:
       shots:
         description: "Images per beat"
         default: "2"
+      what:
+        description: "What to generate"
+        default: "images"
+        type: choice
+        options: [images, narration, both]
 
 permissions:
   contents: read
@@ -33,7 +38,24 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Fetch script
+        run: git show "${{ inputs.script_ref }}:state/pending_script.json" > /tmp/script.json
+
+      - name: Generate narration
+        if: inputs.what != 'images'
+        env:
+          GOOGLE_TTS_CREDENTIALS_JSON: ${{ secrets.GOOGLE_TTS_CREDENTIALS_JSON }}
+        run: python prototype/scene3d/gen_narration.py --script /tmp/script.json --out out/narration
+
+      - uses: actions/upload-artifact@v4
+        if: inputs.what != 'images'
+        with:
+          name: scene3d-narration
+          path: out/narration
+          retention-days: 7
+
       - name: Generate images
+        if: inputs.what != 'narration'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -41,11 +63,10 @@ jobs:
           CLOUDFLARE_API_TOKEN_FALLBACK: ${{ secrets.CLOUDFLARE_API_TOKEN_FALLBACK }}
           CLOUDFLARE_ACCOUNT_ID_FALLBACK2: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_FALLBACK2 }}
           CLOUDFLARE_API_TOKEN_FALLBACK2: ${{ secrets.CLOUDFLARE_API_TOKEN_FALLBACK2 }}
-        run: |
-          git show "${{ inputs.script_ref }}:state/pending_script.json" > /tmp/script.json
-          python prototype/scene3d/gen_images.py --script /tmp/script.json --out out/images --shots "${{ inputs.shots }}"
+        run: python prototype/scene3d/gen_images.py --script /tmp/script.json --out out/images --shots "${{ inputs.shots }}"
 
       - uses: actions/upload-artifact@v4
+        if: inputs.what != 'narration'
         with:
           name: scene3d-images
           path: out/images
