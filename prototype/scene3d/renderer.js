@@ -189,7 +189,10 @@ function drawOverlay(t) {
       ctx.translate(W / 2 + shake, 560);
       ctx.rotate(-0.14);
       ctx.scale(s, s);
-      ctx.font = "900 120px Montserrat";
+      let fs = 120;
+      ctx.font = `900 ${fs}px Montserrat`;
+      const raw = ctx.measureText(o.text).width;
+      if (raw > 820) { fs = Math.floor(fs * 820 / raw); ctx.font = `900 ${fs}px Montserrat`; }   // keep long stamps inside the frame
       const tw = ctx.measureText(o.text).width + 80;
       ctx.lineWidth = 14;
       ctx.strokeStyle = "#E63946";

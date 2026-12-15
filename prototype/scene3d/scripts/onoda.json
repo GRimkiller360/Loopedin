@@ -1,0 +1,45 @@
+{
+  "topic": "Hiroo Onoda, the Japanese officer who kept fighting World War Two on Lubang Island until 1974 because no one with authority had cancelled his orders",
+  "category": "history",
+  "seed_source_video_id": null,
+  "seed_view_count": 0,
+  "title": "He Kept Fighting World War Two Until 1974",
+  "description": "AI-narrated commentary on Hiroo Onoda, the Japanese intelligence officer who kept fighting World War Two in the Philippine jungle for nearly 29 years after it ended, dismissed every leaflet as propaganda, and only stood down when his old commanding officer, by then a bookseller, flew out to relieve him in person. Original commentary, not a repost of any source clip.",
+  "tags": ["history", "WW2", "HirooOnoda", "Japan", "Philippines", "military", "shorts", "didyouknow", "war"],
+  "hook_type": "myth_bust",
+  "hook_candidates": [
+    {"hook_type": "myth_bust", "text": "World War Two ended in 1945, except for one Japanese officer who fought until 1974."},
+    {"hook_type": "story", "text": "In 1974, a backpacker walked into a Philippine jungle and found a soldier still fighting World War Two."},
+    {"hook_type": "question", "text": "What would it take to make you stop fighting a war that ended 29 years ago?"},
+    {"hook_type": "shocking_fact", "text": "The last Japanese officer of World War Two only surrendered after a bookseller gave him orders."}
+  ],
+  "share_trigger": "A viewer sends this to their stubborn brother who never admits an argument is over, because they want to show him what refusing to quit really looks like.",
+  "contradicted_belief": "Most people believe World War Two ended for every soldier in 1945.",
+  "closing_comment": "Onoda held out on Lubang until 1974, so what would it have taken to convince you the war was over: leaflets, letters from family, or your old commander?",
+  "sources": [
+    {"url": "https://en.wikipedia.org/wiki/Hiroo_Onoda", "note": "Fought on Lubang until 1974; relieved by Major Taniguchi; pardoned by Marcos; up to 30 civilians allegedly killed."},
+    {"url": "https://www.nippon.com/en/articles/-/20288", "note": "Norio Suzuki found Onoda on 20 Feb 1974; Onoda refused to surrender without official orders."},
+    {"url": "https://news.usni.org/2014/01/17/japanese-soldier-surrendered-29-years-world-war-ii-dies-91", "note": "Confirms he surrendered 29 years after the war ended."}
+  ],
+  "beats": [
+    {"text": "World War Two ended in 1945, except for one Japanese officer who fought until **1974**.", "broll_query": "gaunt Japanese soldier in tattered WWII uniform with rifle emerging from dense jungle, intense stare", "beat_role": "hook",
+     "overlay": {"type": "counter", "from": 1945, "to": 1974, "label": "STILL FIGHTING", "at": 0.45, "duration": 1.0}},
+    {"text": "Hiroo Onoda was ordered never to surrender, so he **didn't**.", "broll_query": "young Japanese officer saluting a superior in a 1944 military camp, serious faces", "beat_role": "claim",
+     "overlay": {"type": "tag", "text": "LUBANG ISLAND, PHILIPPINES", "at": 0.05}},
+    {"text": "Leaflets announcing Japan's defeat fell on his jungle island, and he called them **propaganda**.", "broll_query": "paper leaflets falling from the sky over a thick tropical jungle canopy", "beat_role": "evidence",
+     "overlay": {"type": "stamp", "text": "IGNORED", "at": 0.55}},
+    {"text": "Peak commitment to the bit.", "broll_query": "soldier in jungle camouflage crumpling a paper leaflet and tossing it over his shoulder", "beat_role": "joke"},
+    {"text": "In 1974, a Japanese backpacker went looking for him and actually **found** him.", "broll_query": "young backpacker with a camera standing alone in a jungle clearing beside a campfire", "beat_role": "claim"},
+    {"text": "Onoda still refused, because only his own commander could cancel his **orders**.", "broll_query": "weathered soldier shaking his head beside a hand-written military order on a jungle log", "beat_role": "evidence"},
+    {"text": "So Japan found his old major, now working as a **bookseller**.", "broll_query": "elderly Japanese man in glasses behind the counter of a cramped 1970s bookshop", "beat_role": "claim",
+     "overlay": {"type": "tag", "text": "MAJOR YOSHIMI TANIGUCHI", "at": 0.1}},
+    {"text": "He flew to Lubang Island and ordered Onoda to stand down in person.", "broll_query": "man in a suit reading a paper aloud to a ragged soldier standing at attention in jungle", "beat_role": "evidence",
+     "overlay": {"type": "stamp", "text": "RELIEVED OF DUTY", "at": 0.5}},
+    {"text": "His most important delivery ever.", "broll_query": "bookseller in a suit handing a neatly wrapped parcel to a soldier in the jungle", "beat_role": "joke"},
+    {"text": "But Onoda's raids had killed around **30** islanders over those decades.", "broll_query": "empty rice field at the edge of a dark jungle, a burned farm hut, overcast sky", "beat_role": "claim",
+     "overlay": {"type": "counter", "from": 0, "to": 30, "label": "LIVES LOST", "at": 0.4, "duration": 0.9}},
+    {"text": "That toll is disputed, and President Marcos **pardoned** him anyway.", "broll_query": "soldier handing a rusty samurai sword to a politician at a formal 1974 ceremony", "beat_role": "hedge",
+     "overlay": {"type": "stamp", "text": "DISPUTED", "at": 0.25}},
+    {"text": "So when someone tells you that", "broll_query": "lone soldier silhouette walking out of the jungle at sunset toward a beach", "beat_role": "ending"}
+  ]
+}

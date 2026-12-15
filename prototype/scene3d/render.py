@@ -125,7 +125,7 @@ def build_plan(work, mode):
             w["end"] = t + audio * 0.97 * acc / total_w
         chunks = [{"words": c, "start": c[0]["start"], "end": c[-1]["end"]} for c in chunk_words(words)]
         chunks[-1]["end"] = t + dur
-        beats.append({"start": t, "dur": dur, "role": beat["beat_role"], "chunks": chunks, "overlay": overlays.get(bi)})
+        beats.append({"start": t, "dur": dur, "role": beat["beat_role"], "chunks": chunks, "overlay": beat.get("overlay") or overlays.get(bi)})
 
         n = len(beat["shots"])
         for si, s in enumerate(beat["shots"]):

@@ -8,8 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       script_ref:
-        description: "Commit whose state/pending_script.json to render"
+        description: "Commit whose state/pending_script.json to render (ignored if script_path is set)"
         default: "94389d7"
+      script_path:
+        description: "Optional: script JSON file in the repo to render instead, e.g. prototype/scene3d/scripts/onoda.json"
+        default: ""
       voice:
         description: "TTS_VOICE for Cloudflare (aura:<speaker>)"
         default: "aura:draco"
@@ -56,7 +59,13 @@ jobs:
       - name: Fetch script
         run: |
           mkdir -p work prototype/scene3d/work/audio
-          git show "${{ inputs.script_ref }}:state/pending_script.json" > work/script.json
+          if [ -n "${{ inputs.script_path }}" ]; then
+            cp "${{ inputs.script_path }}" work/script.json
+          else
+            git show "${{ inputs.script_ref }}:state/pending_script.json" > work/script.json
+          fi
+          python pipeline/script_schema.py work/script.json
+          python pipeline/quality_gate.py work/script.json state/used_topics.json
           python -c "import json;print(json.load(open('work/script.json'))['title'])"
 
       - name: Generate images (Cloudflare Workers AI)
