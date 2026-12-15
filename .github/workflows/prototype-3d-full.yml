@@ -1,0 +1,106 @@
+name: Prototype - full 3D render and upload
+
+# Manual-only end-to-end test of the 3D scene renderer (prototype/scene3d):
+# Cloudflare AI images -> Cloudflare TTS narration -> depth maps -> Three.js render ->
+# YouTube upload. Never commits state and never runs on a schedule; production
+# (produce-upload.yml) is untouched.
+on:
+  workflow_dispatch:
+    inputs:
+      script_ref:
+        description: "Commit whose state/pending_script.json to render"
+        default: "94389d7"
+      voice:
+        description: "TTS_VOICE for Cloudflare (aura:<speaker>)"
+        default: "aura:draco"
+      privacy:
+        description: "YouTube privacy"
+        default: "unlisted"
+        type: choice
+        options: [unlisted, private, public]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: prototype/scene3d/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          bash setup_env.sh
+          pip install imageio-ffmpeg playwright pillow
+          python -m playwright install --with-deps chromium
+          npm ci --prefix prototype/scene3d
+
+      - name: Fetch script
+        run: |
+          mkdir -p work prototype/scene3d/work/audio
+          git show "${{ inputs.script_ref }}:state/pending_script.json" > work/script.json
+          python -c "import json;print(json.load(open('work/script.json'))['title'])"
+
+      - name: Generate images (Cloudflare Workers AI)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID_FALLBACK: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_FALLBACK }}
+          CLOUDFLARE_API_TOKEN_FALLBACK: ${{ secrets.CLOUDFLARE_API_TOKEN_FALLBACK }}
+          CLOUDFLARE_ACCOUNT_ID_FALLBACK2: ${{ secrets.CLOUDFLARE_ACCOUNT_ID_FALLBACK2 }}
+          CLOUDFLARE_API_TOKEN_FALLBACK2: ${{ secrets.CLOUDFLARE_API_TOKEN_FALLBACK2 }}
+        run: python prototype/scene3d/gen_images.py --script work/script.json --out prototype/scene3d/work/images --shots 2
+
+      - name: Generate narration (Cloudflare TTS)
+        env:
+          CLOUDFLARE_TTS_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_TTS_ACCOUNT_ID }}
+          CLOUDFLARE_TTS_API_TOKEN: ${{ secrets.CLOUDFLARE_TTS_API_TOKEN }}
+        run: |
+          python prototype/scene3d/gen_narration.py --script work/script.json --out work/narration --voices "${{ inputs.voice }}"
+          cp work/narration/*/beat_*.mp3 prototype/scene3d/work/audio/
+
+      - name: Depth maps
+        working-directory: prototype/scene3d
+        run: node depth.mjs work/images
+
+      - name: Render (CPU, SwiftShader)
+        working-directory: prototype/scene3d
+        run: python render.py --work work --mode depth --gpu swiftshader --out work/final.mp4
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scene3d-final
+          path: |
+            prototype/scene3d/work/final.mp4
+            prototype/scene3d/work/final.srt
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Upload to YouTube
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python pipeline/upload.py --video prototype/scene3d/work/final.mp4 --script work/script.json \
+            --privacy "${{ inputs.privacy }}" --captions prototype/scene3d/work/final.srt | tee work/upload_result.json
+          python -c "import json;r=json.load(open('work/upload_result.json'));print('https://youtube.com/shorts/'+r['video_id'])" >> "$GITHUB_STEP_SUMMARY"
