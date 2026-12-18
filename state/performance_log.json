@@ -785,11 +785,11 @@
       "duration_seconds": 49.5,
       "seed_view_count": 1010561,
       "ruleset_version": "2026-08-21-no-dash-connector-v9",
-      "views": 14,
+      "views": 13,
       "likes": -1,
       "comments": 0,
       "shares": 0,
-      "avg_view_pct": 69.99,
+      "avg_view_pct": 64.13,
       "subscribers_gained": 0
     },
     {
@@ -1073,11 +1073,11 @@
       "duration_seconds": 47.5,
       "seed_view_count": 878906,
       "ruleset_version": "2026-08-21-no-dash-connector-v9",
-      "views": 5,
+      "views": 1,
       "likes": 0,
       "comments": 0,
       "shares": 0,
-      "avg_view_pct": 76.32,
+      "avg_view_pct": 51.6,
       "subscribers_gained": 0
     },
     {
@@ -1145,11 +1145,11 @@
       "duration_seconds": 46.4,
       "seed_view_count": 994760,
       "ruleset_version": "2026-09-11-contrast-hook-v10",
-      "views": 5,
+      "views": 6,
       "likes": 0,
       "comments": 0,
       "shares": 0,
-      "avg_view_pct": 13.04,
+      "avg_view_pct": 31.019999999999996,
       "subscribers_gained": 0
     }
   ]
