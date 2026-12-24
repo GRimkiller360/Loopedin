@@ -461,11 +461,11 @@
       "duration_seconds": 46.2,
       "seed_view_count": 1114947,
       "ruleset_version": "2026-08-21-no-dash-connector-v9",
-      "views": 4,
+      "views": 3,
       "likes": 0,
       "comments": 0,
       "shares": 0,
-      "avg_view_pct": 6.7,
+      "avg_view_pct": 0,
       "subscribers_gained": 0
     },
     {
@@ -785,11 +785,11 @@
       "duration_seconds": 49.5,
       "seed_view_count": 1010561,
       "ruleset_version": "2026-08-21-no-dash-connector-v9",
-      "views": 6,
+      "views": 5,
       "likes": -1,
       "comments": 0,
       "shares": 0,
-      "avg_view_pct": 25.34,
+      "avg_view_pct": 27.800000000000004,
       "subscribers_gained": 0
     },
     {
@@ -965,11 +965,11 @@
       "duration_seconds": 49.2,
       "seed_view_count": 1085199,
       "ruleset_version": "2026-08-21-no-dash-connector-v9",
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comments": 0,
       "shares": 0,
-      "avg_view_pct": 0,
+      "avg_view_pct": 21.54,
       "subscribers_gained": 0
     },
     {
@@ -1145,7 +1145,7 @@
       "duration_seconds": 46.4,
       "seed_view_count": 994760,
       "ruleset_version": "2026-09-11-contrast-hook-v10",
-      "views": 6,
+      "views": 4,
       "likes": 0,
       "comments": 0,
       "shares": 0,
