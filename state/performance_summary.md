@@ -69,7 +69,7 @@ No signal has cleared both the sample-size and gap thresholds yet -- expected wh
 
 ## Where views are coming from (last 28 days, channel-wide, reference only -- not a per-video lever)
 
-- YT_SEARCH: 86.7% of views (26)
-- SUBSCRIBER: 13.3% of views (4)
+- YT_SEARCH: 86.2% of views (25)
+- SUBSCRIBER: 13.8% of views (4)
 - NO_LINK_OTHER: 0.0% of views (0)
 
